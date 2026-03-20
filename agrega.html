@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subir Video - VideoTube</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #ff5e5e; --bg: #f8f9fa; --text: #333; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; padding: 40px 20px; margin: 0; }
+        .container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 450px; }
+        h2 { color: var(--primary); text-align: center; margin-bottom: 25px; font-size: 24px; }
+        .field { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #555; font-size: 14px; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-size: 15px; transition: 0.3s; }
+        input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(255, 94, 94, 0.1); }
+        .method-box { border: 2px dashed #eee; padding: 15px; border-radius: 12px; margin-top: 10px; background: #fafafa; }
+        .divider { text-align: center; margin: 15px 0; font-weight: bold; color: #bbb; position: relative; }
+        .divider::before { content: ""; position: absolute; left: 0; top: 50%; width: 40%; border-top: 1px solid #eee; }
+        .divider::after { content: ""; position: absolute; right: 0; top: 50%; width: 40%; border-top: 1px solid #eee; }
+        .btn-submit { background: var(--primary); color: white; border: none; padding: 15px; width: 100%; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .btn-submit:hover { background: #e04a4a; transform: translateY(-2px); }
+        .back-link { display: block; text-align: center; margin-top: 20px; color: #888; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fa-solid fa-circle-play"></i> Publicar Video</h2>
+        <form action="php/pasatiempo-agrega.php" method="POST" enctype="multipart/form-data">
+            <div class="field">
+                <label>Título del Video</label>
+                <input type="text" name="titulo" placeholder="Ej: ...." required>
+            </div>
+
+            <div class="field">
+                <label>Categoría </label>
+                <select name="categoria">
+                    <option value="miedo">Miedo</option>
+                    <option value="novela">Novela</option>
+                    <option value="comedia">Comedia</option>
+                    <option value="musica">Música</option>
+                    <option value="podcast">Podcast</option>
+                    <option value="comida">Comida</option>
+                </select>
+            </div>
+
+            <div class="method-box">
+                <label><i class="fa-solid fa-file-arrow-up"></i> Opción A: Subir Archivo MP4</label>
+                <input type="file" name="video" accept="video/mp4">
+                <small style="color: #999; font-size: 11px;">Máximo 2MB .</small>
+            </div>
+
+            <div class="divider">Ó</div>
+
+            <div class="method-box">
+                <label><i class="fa-brands fa-youtube"></i> Opción B: Link de YouTube</label>
+                <input type="text" name="link_externo" placeholder="https://www.youtube.com/watch?v=...">
+            </div>
+
+            <button type="submit" class="btn-submit">PUBLICAR AHORA</button>
+            <a href="index.php" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+        </form>
+    </div>
+</body>
+</html>
